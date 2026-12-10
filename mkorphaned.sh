@@ -144,6 +144,10 @@ PKGS_TOOLS="$PKGS_TOOLS nwipe parallel"
 # D25: repairing systems and more recovery. grub and grub-x86_64-efi: repair boot
 # loaders (their kernel hook does nothing while /boot/grub does not exist, as here).
 PKGS_TOOLS="$PKGS_TOOLS grub grub-x86_64-efi restic borg exiftool yara gparted testssl.sh ssh-audit flashrom i2c-tools"
+# D26: firmware (BIOS/UEFI) images. coreboot-utils: cbfstool, ifdtool, cbmem and
+# the Intel/Super I/O dumpers; me_cleaner edits image files only; UEFITool reuses
+# the Qt6 already in the image. Writing the chip is still flashrom's job.
+PKGS_TOOLS="$PKGS_TOOLS coreboot-utils coreboot-utils-me_cleaner UEFITool"
 
 # acpi-gpe-guard is not a package: its service dir is placed by
 # _include_base and linked into runsvdir there, not via -S.

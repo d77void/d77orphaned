@@ -182,3 +182,17 @@ Checked read-only against `current`, `current/nonfree` and the d77void repositor
 | `bulk_extractor`, `clonezilla` | not in Void | rejected; no ports |
 
 New packages in the image: 31, of which 0 are ports. The five left out were installed in a live VM and took about 770 MB of RAM together, signatures included.
+
+## Decided for D26 (2026-12-10)
+
+Firmware (BIOS/UEFI) tools, to go with `flashrom`. Checked against `current`, x86_64, on 2026-12-10. The package closure of the image was compared with a dry run (`xbps-install -n`) before and after: exactly three packages are added, with **no new dependencies** (`pciutils`, `python3` and Qt6, which `qt6ct` pulls in, are already in the image).
+
+| Package | Version | Size | Provides | Decision |
+|---|---|---|---|---|
+| `coreboot-utils` | 24.08_1 | 5 MB | `cbfstool` `ifdtool` `cbmem` `intelmetool` `inteltool` `nvramtool` `superiotool` `ectool` | image |
+| `coreboot-utils-me_cleaner` | 24.08_1 | 39 KB | `me_cleaner` | image |
+| `UEFITool` | A76_1 | 4 MB | `uefitool` (GUI) `uefiextract` `uefifind` | image |
+| `imsprog` | 1.9.2_1 | 3.5 MB, pulls Qt5 and `libftdi1` | GUI for CH341A programmers | deferred: `flashrom -p ch341a_spi` does the same |
+| `flashprog`, `chipsec`, `fwts` | — | — | — | not in Void; no ports |
+
+New packages in the image: 3, of which 0 are ports.

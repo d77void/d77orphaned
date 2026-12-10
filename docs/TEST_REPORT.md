@@ -165,6 +165,20 @@ Published to the `ISO-x86_64` folder on SourceForge as a prototype, with its `.i
 - **TestDisk on an empty GPT:** with no partitions left, it proposes *Intel* (MBR); accepting would replace the GPT. The documentation warns and says to choose *EFI GPT*.
 - **`xbps-pkgdb -a` reports `fuse-exfat: dependency not satisfied: exfat-utils`:** `exfatprogs` is installed instead, and `mount.exfat-fuse` is present with all its libraries. It did not stop the packages above from installing. Present since D18; not fixed.
 
+## Firmware tools (2026-12-10, D26)
+
+- **ISO:** `d77orphaned-live-x86_64-20261210.iso`, 2138142720 bytes, sha256 `c458f575e2fe90aa9f1c6694675fc08413aaf53bf0282f29b04cd4600a018bd1`. Built with `sudo ./mkorphaned.sh -n -r ~/d77void-pkgs/hostdir/binpkgs/d77 -r https://repo-default.voidlinux.org/current/nonfree`, documentation from the orphaned-docs working tree (on `9cc048b`, plus the uncommitted Firmware chapter); host `grub.cfg` unchanged.
+- **Before the build,** in a disposable chroot (deleted afterwards): `cbfstool` create/add/print/extract, `ifdtool -d`, `me_cleaner -c` and `uefiextract ... report` / `all` and `uefifind` on QEMU's OVMF image.
+- **In a VM booted with `iomem=relaxed`, on this ISO:**
+
+| Test | Result | Notes |
+|---|---|---|
+| T7 | **PASS** | 2053 ELF executables, 0 failures; the new commands (`cbfstool` `ifdtool` `cbmem` `intelmetool` `me_cleaner` `uefitool` `uefiextract`) are in `check-tools.sh` |
+| Boot menus | **PASS** | `iomem=relaxed` appears once in `grub_void.cfg` and once in `isolinux.cfg`, in the *(firmware tools)* entry |
+| Documentation | **PASS** | the Firmware chapter is in `/usr/share/doc/d77orphaned/{html,md}/tools/firmware` |
+| `cbfstool` | **PASS** | image created, file added, listed, extracted and identical |
+| Hardware access | **as expected in QEMU** | `flashrom -p internal`: no flash device; `cbmem -l`: table not found (not coreboot); `intelmetool -m`: CPU not Intel; `superiotool`: none found. No `/dev/mem` permission errors |
+
 ## Open
 
 - **T12 real hardware:** done by the user (2026-11-08), with no open failures: boot, both sessions, Wi-Fi with NetworkManager, wallpaper switching, offline documentation, battery, sound, conky, screen lock, theme and keyboard in Kantele, the console-only entry, `nomodeset` (after D23), TTY switching and logout on a normal boot, and persistence. **Machines:** a Toshiba with legacy BIOS and a T480s with Libreboot. On the T480s the stick boots with both the SeaBIOS and the GRUB payloads, with the persistence partition added, and persistence works in both (user).
@@ -172,6 +186,7 @@ Published to the `ISO-x86_64` folder on SourceForge as a prototype, with its `.i
 - **Sony Vaio (Core 2 Duo P8400, old nVidia):** intermittent segmentation faults in `su` and `sudo nwipe`, then `SQUASHFS error: Unable to read page` and `exec: dwl: Input/output error`: the system is failing to read the stick, which works on the Toshiba and was verified by hash. The USB port, power or memory on that laptop are suspected; not confirmed. Not an ISO defect as far as is known. Another port was being tried.
 - **ThinkPad X61:** planned by the user, not tested yet.
 - **`flashrom` on real hardware:** not tested; the *(firmware tools)* entry was only checked to boot with the parameter in a VM. Whether a Libreboot or coreboot machine allows internal access is unknown.
+- **D26 firmware tools on real hardware:** not tested: `cbmem` on the T480s (Libreboot), `intelmetool`, `ifdtool` and `me_cleaner` on a real Intel dump, `UEFITool` on vendor firmware.
 - **Boot repair on real firmware, other distributions, encrypted `/boot`, dual-boot:** not tested. **BitLocker:** not tested; no test disk.
 - **d77-persist on the pen:** writing a new ISO removes the old persistence partition, by the user's choice (D22).
 - **MD RAID read-only assembly** (`mdadm --assemble --readonly`): documented but not tested.

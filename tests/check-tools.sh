@@ -30,7 +30,8 @@ for c in lsblk parted gdisk smartctl nvme hdparm sdparm sg_inq lsscsi ddrescue \
 	socat arp-scan dcfldd ewfacquire mmls fls foremost dmidecode lspci lsusb hwinfo \
 	chntpw f3probe lynis tmux vim less man lsof strace pv zstd 7z mksquashfs chronyd \
 	Xorg startx pwm st dmenu_run dbus-launch wasp wasp-session qs qsd77 matugen \
-	wmenu-run alacritty dunst awww greetd dwl; do
+	wmenu-run alacritty dunst awww greetd dwl \
+	flashrom cbfstool ifdtool cbmem intelmetool me_cleaner uefitool uefiextract; do
 	if ! command -v "$c" >/dev/null 2>&1; then
 		echo "MISSING command $c"
 		fail=$((fail+1))
