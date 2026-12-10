@@ -179,7 +179,9 @@ Published to the `ISO-x86_64` folder on SourceForge as a prototype, with its `.i
 | `cbfstool` | **PASS** | image created, file added, listed, extracted and identical |
 | Hardware access | **as expected in QEMU** | `flashrom -p internal`: no flash device; `cbmem -l`: table not found (not coreboot); `intelmetool -m`: CPU not Intel; `superiotool`: none found. No `/dev/mem` permission errors |
 
-Published to the `ISO-x86_64` folder on SourceForge with its `.iso.sha256` and `.SOURCES.txt`; `iso.sh` confirmed the copies match. The three 2026-11-09 files were deleted from there, at the user's request. Written to the user's USB stick (`/dev/sda`, replacing the old persistence partition) and read back identical. **Not yet booted on real hardware.**
+Published to the `ISO-x86_64` folder on SourceForge with its `.iso.sha256` and `.SOURCES.txt`; `iso.sh` confirmed the copies match. The three 2026-11-09 files were deleted from there, at the user's request. Written to the user's USB stick (`/dev/sda`, replacing the old persistence partition) and read back identical.
+
+**Real hardware (user, 2026-12-10):** on the T480s with Libreboot, the stick booted and the two suggested checks worked: `sudo cbmem -c` (Libreboot's boot log) and a read with `sudo flashrom -p internal` from the *(firmware tools)* entry. Reported as working with no problems; no writes were done.
 
 ## Open
 
@@ -187,8 +189,8 @@ Published to the `ISO-x86_64` folder on SourceForge with its `.iso.sha256` and `
 - **`nomodeset` under UEFI:** untested. A VM with OVMF and a direct kernel boot did not reach the login.
 - **Sony Vaio (Core 2 Duo P8400, old nVidia):** intermittent segmentation faults in `su` and `sudo nwipe`, then `SQUASHFS error: Unable to read page` and `exec: dwl: Input/output error`: the system is failing to read the stick, which works on the Toshiba and was verified by hash. The USB port, power or memory on that laptop are suspected; not confirmed. Not an ISO defect as far as is known. Another port was being tried.
 - **ThinkPad X61:** planned by the user, not tested yet.
-- **`flashrom` on real hardware:** not tested; the *(firmware tools)* entry was only checked to boot with the parameter in a VM. Whether a Libreboot or coreboot machine allows internal access is unknown.
-- **D26 firmware tools on real hardware:** not tested: `cbmem` on the T480s (Libreboot), `intelmetool`, `ifdtool` and `me_cleaner` on a real Intel dump, `UEFITool` on vendor firmware.
+- **`flashrom` on real hardware:** reading works internally on the T480s with Libreboot, from the *(firmware tools)* entry (user, 2026-12-10). Writing not tested.
+- **D26 firmware tools on real hardware:** `cbmem -c` works on the T480s (user, 2026-12-10). Not tested: `intelmetool`, `ifdtool` and `me_cleaner` on a real Intel dump, `UEFITool` on vendor firmware.
 - **Boot repair on real firmware, other distributions, encrypted `/boot`, dual-boot:** not tested. **BitLocker:** not tested; no test disk.
 - **d77-persist on the pen:** writing a new ISO removes the old persistence partition, by the user's choice (D22).
 - **MD RAID read-only assembly** (`mdadm --assemble --readonly`): documented but not tested.
