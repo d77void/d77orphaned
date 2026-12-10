@@ -179,6 +179,8 @@ Published to the `ISO-x86_64` folder on SourceForge as a prototype, with its `.i
 | `cbfstool` | **PASS** | image created, file added, listed, extracted and identical |
 | Hardware access | **as expected in QEMU** | `flashrom -p internal`: no flash device; `cbmem -l`: table not found (not coreboot); `intelmetool -m`: CPU not Intel; `superiotool`: none found. No `/dev/mem` permission errors |
 
+Published to the `ISO-x86_64` folder on SourceForge with its `.iso.sha256` and `.SOURCES.txt`; `iso.sh` confirmed the copies match. The three 2026-11-09 files were deleted from there, at the user's request. Written to the user's USB stick (`/dev/sda`, replacing the old persistence partition) and read back identical. **Not yet booted on real hardware.**
+
 ## Open
 
 - **T12 real hardware:** done by the user (2026-11-08), with no open failures: boot, both sessions, Wi-Fi with NetworkManager, wallpaper switching, offline documentation, battery, sound, conky, screen lock, theme and keyboard in Kantele, the console-only entry, `nomodeset` (after D23), TTY switching and logout on a normal boot, and persistence. **Machines:** a Toshiba with legacy BIOS and a T480s with Libreboot. On the T480s the stick boots with both the SeaBIOS and the GRUB payloads, with the persistence partition added, and persistence works in both (user).
